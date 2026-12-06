@@ -28,3 +28,9 @@ writeFileSync(outPath, line, "utf8");
 if (readFileSync(outPath, "utf8") !== line) {
   throw new Error("entry.txt does not match the line after write");
 }
+
+// The gate counts characters, so a trailing newline would silently add
+// one. Refuse to finish if the file on disk ends with one.
+if (readFileSync(outPath, "utf8").endsWith("\n")) {
+  throw new Error("entry.txt ends with a trailing newline");
+}
